@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The branch for a diagonal pair or a zero diagonal product contributes zero and avoids division by zero. This also gives zero in dimension one.",
+      "clause": "state-maximal-coherence",
+      "conclusion": "Taking sSup of the range with zero inserted gives the eligible pairwise maximum with the stipulated zero value when there are no eligible pairs.",
+      "definitions": "Complex norm gives the modulus of the off-diagonal entry. A density matrix has real nonnegative diagonal entries, so taking their real parts in the square root preserves the paper’s denominator.",
+      "dependencies": "The definition uses Mathlib complex norms, matrix entries, real square roots and the real supremum. Finiteness and the inserted zero give a finite nonempty set.",
+      "hypotheses": "The English reading and corrected Chinese reading specify a fixed orthonormal basis and complex positive semidefinite trace-one states. The standard basis convention matches the matrix adjoint and trace, and normalized Kraus action preserves density states.",
+      "nonvacuity": "Density matrices on nonempty finite bases exist, and any incoherent state has zero maximal coherence under this convention. Coherent qubit states make the eligible branch meaningful.",
+      "quantifiers": "For a fixed density matrix, the index pair ranges over the finite output basis and is eligible precisely when the two indices differ and the diagonal product is positive.",
+      "scope_and_credit": "This is the state measure from §III.D, Eq. (15), attributed there to Lami, Regula and Adesso. The zero-support convention is explicit in the fixed archive formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-size Kraus family cannot satisfy normalization on a nonempty input. The index types for input and output need not have the same cardinality.",
+      "clause": "kraus-channels",
+      "conclusion": "The two frozen hypotheses require IsKrausChannel for each family. The Lean krausApply is the ordinary finite Kraus sum on the given input matrix.",
+      "definitions": "A Kraus matrix has output rows and input columns. The action sums K r times the input density times its conjugate transpose, and normalization sums the adjoint products to the input identity.",
+      "dependencies": "The finite sums, matrix products, complex conjugate transpose and matrix identity are supplied by Mathlib. No unproved normalization appears as a conclusion.",
+      "hypotheses": "A Kraus representation gives complete positivity. The equality of the sum of adjoint products with the input identity gives trace preservation.",
+      "nonvacuity": "The identity channel represented by one identity Kraus matrix satisfies the hypotheses on a nonempty finite basis. The fixed Pauli witness is also trace-preserving.",
+      "quantifiers": "Each channel has a finite Kraus index type, a finite input basis and a separately chosen finite output basis. The same quantification is used for each of the two families.",
+      "scope_and_credit": "Finite-dimensional Kraus representation translates the paper’s channels in §IV.B and its Choi-matrix discussion into the input data of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An input space with no basis elements has no trace-one matrix. The archive includes this degenerate indexing case via the real empty-supremum convention.",
+      "clause": "output-maximal-coherence",
+      "conclusion": "The resulting value is sSup of all eligible outputs’ maximal coherences. In a product input space the same definition includes joint density matrices.",
+      "definitions": "The set consists of the state maximal coherence of each channel output. This implements the archive’s supremum interpretation of the optimization written as max in Eq. (28).",
+      "dependencies": "The frozen target uses Mathlib matrix positivity, trace and real supremum. The pinned file separately provides boundedness for its definition of outputMaxCoherence.",
+      "hypotheses": "There is no purity, incoherence, separability or product restriction on the input. Complete positivity and trace preservation make the channel outputs density states.",
+      "nonvacuity": "For nonempty finite input bases the normalized identity is an eligible input. Positive semidefinite principal minors bound the state coherence by one.",
+      "quantifiers": "The existential quantification in the set for sSup ranges over every complex input matrix, retaining exactly the matrices that are positive semidefinite and have trace one.",
+      "scope_and_credit": "Eq. (19) in §IV specifies all inputs and Eq. (28) applies this to maximal coherence. The frozen reading spells out a supremum and assumes no attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product convention permits unequal component dimensions and Kraus cardinalities. The use of a product basis places no separability condition on the input state.",
+      "clause": "tensor-product-kraus-family",
+      "conclusion": "krausTensor gives the joint Kraus data. Applying outputMaxCoherence to it evaluates the joint map on the whole product input state space.",
+      "definitions": "Each pair supplies its Kronecker product matrix. The shift from a channel tensor product to this product Kraus family preserves the product-basis action.",
+      "dependencies": "The product of finite index types and Mathlib’s Kronecker product give the required joint matrices. The pinned source uses the same pairwise construction.",
+      "hypotheses": "Both component Kraus families are normalized. The sum of the product-family adjoint products is the Kronecker product of the two component normalizations.",
+      "nonvacuity": "Two normalized qubit Pauli channels have product input basis Fin 2 × Fin 2, which admits the Bell density matrix used by the fixed refutation.",
+      "quantifiers": "The family is indexed by all ordered pairs of Kraus indices, with input basis a × c and output basis b × d for channels from a to b and from c to d.",
+      "scope_and_credit": "Fig. 2(b) in §IV motivates correlated inputs through independent channels and Eq. (29) uses their tensor product. The finite product Kraus family is the formal representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Compared with physical state spaces, the frozen quantifier also covers empty finite bases under the archive convention. The reported counterexample uses nonempty qubit bases.",
+      "clause": "universal-tensorization-equality",
+      "conclusion": "The frozen proposition asserts the positive equality in Eq. (29). The submission contract exposes either a proof of that proposition or a proof of its negation.",
+      "definitions": "Output coherence on each side uses the same all-density-input supremum. The left side uses the product Kraus family and the right side is the binary real maximum.",
+      "dependencies": "The equality uses the Mathlib-only frozen definitions. The later Solution imports a pinned TrureTuring file and transfers the negation after identifying both channel outputs.",
+      "hypotheses": "The claim applies to two arbitrary normalized finite Kraus families. The joint optimization includes entangled inputs on the two input spaces as described in the paper.",
+      "nonvacuity": "The pinned normalized Pauli channel satisfies both hypotheses, and its Bell input is trace one and positive semidefinite. The witness therefore lies within the paper’s physical setting.",
+      "quantifiers": "The target universally binds the two input bases, two output bases, two Kraus index types and their respective families. Both normalization hypotheses precede the equality.",
+      "scope_and_credit": "Conjecture 1 belongs to Lee, Baek, Park, Kim and Nha. Eq. (29) governs the reading despite the symbol typo in its heading sentence. The numerical Fig. 3 and the later TrureTuring negation have separate attribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b98108f6fbd4d8bd4995231f896b77f1b28c70d46c0852c5994c812e1535bf7e",
+  "repository": "lean4human/L4H-20261209-194317-EBBB-LeeBaekParkKimNhaOutputCoherenceTensorization",
+  "reviewer_operation": "site-review-fTmbPsoqtAyR7ApWliKqp8izI3pnr3yanSBoWjAuMSM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five frozen README excerpts cover the state coherence ratio, CPTP Kraus action and normalization, the all-density-input output optimization, the product Kraus family, and the universal positive equality. Eqs. (15), (19), (28), and (29) and Fig. 2 supply the paper comparison. The formal scope records the empty-type extension and the supremum convention. The physical refutation lies in the paper’s domain, and the pinned declaration targets the identical frozen Lean quantification. The corrected Chinese statement and assumptions in the same frozen README reproduce the English definitions, quantifiers and equality, including an explicit standard orthonormal basis and the unrestricted joint input domain.",
+  "source_digest": "208e56a99a997329364f4d19e63c03176ae3e1dc562e2772d08d1b4f94d93942",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "若此等式成立，并行噪声信道所能保留的最大相干度便由最佳单个信道决定。判断该等式能确定相关输入是否可以改善最大相干度的保留，而这一资源量关系到严格非相干操作下的渐近相干蒸馏。"
         }
       },
+      "review": {
+        "boundary_cases": "Unsupported pairs have value zero, and only trace-one positive semidefinite matrices enter the input optimization. The Lean index quantifier adopts the fixed archive’s empty-type extension. The physical counterexample is insensitive to that extension.",
+        "correspondence": {
+          "conclusion": "The frozen positive statement is a universally quantified real equality. The proposed proof contribution is a proof of its negation via the fixed qubit witness.",
+          "correspondence": "The Mathlib definitions give the matrix norm ratio, finite Kraus sum, normalized family, all-input supremum and Kronecker family appearing in the reviewed statement.",
+          "definitions": "The state ratio is Eq. (15), with zero for unsupported pairs. Eqs. (19) and (28) optimize over all density matrices, using the archive supremum convention. Tensor products use product Kraus operators.",
+          "hypotheses": "The two maps are arbitrary finite-dimensional CPTP channels in fixed orthonormal bases. Their finite Kraus families satisfy the respective trace-preservation equations. The corrected Chinese statement now explicitly says 固定标准正交基, matching the English orthonormal-basis convention and the usual matrix adjoint and trace in the Lean model.",
+          "reviewer": "site-review-fTmbPsoqtAyR7ApWliKqp8izI3pnr3yanSBoWjAuMSM",
+          "scope": "The finite-matrix formalization follows the archive, including its extension to empty index types and its supremum convention. The counterexample determines Eq. (29) on positive-dimensional quantum channels. Conjecture 2 and the state tensorization result are separate.",
+          "source_statement": "Conjecture 1, §IV.B, p. 7, Eq. (29), asks for equality between the joint output maximal coherence and the maximum of the two single-channel values."
+        },
+        "dependencies": "Target imports Mathlib. Solution imports Target and the fixed TrureTuring declaration, with a finite sum and density-state adapter. Server elaboration and topic proof CI supply executable verification.",
+        "domains": "The target covers complex matrices on independently chosen finite bases for the two input and two output systems, and independently chosen finite Kraus index sets.",
+        "evidence": {
+          "audit_sha256": "ba02c5b635bc165a4d3c4a8454cade2cd0988cd755d6a721b2b6531930f0f073",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b98108f6fbd4d8bd4995231f896b77f1b28c70d46c0852c5994c812e1535bf7e"
+        },
+        "nonvacuity": "Identity families satisfy the channel hypotheses on physical spaces. The pin uses a normalized two-dimensional Pauli channel twice and an eligible Bell density on the four-dimensional joint input.",
+        "preparer": "site-publication-67f16073711316bdae993bd532f846a01d5953af",
+        "reviewer": "site-review-fTmbPsoqtAyR7ApWliKqp8izI3pnr3yanSBoWjAuMSM",
+        "source_sha256": "208e56a99a997329364f4d19e63c03176ae3e1dc562e2772d08d1b4f94d93942",
+        "target_digest": "2388089956f89cb515b23ef6a5fc2a1fc526cd020a01d6351cd5b853de2f87ce"
+      },
       "source": {
         "authors": [
           "Jaehak Lee",
@@ -38,7 +62,7 @@
         "revision": "67f16073711316bdae993bd532f846a01d5953af",
         "sha256": "208e56a99a997329364f4d19e63c03176ae3e1dc562e2772d08d1b4f94d93942"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2388089956f89cb515b23ef6a5fc2a1fc526cd020a01d6351cd5b853de2f87ce"
     }
   }
