@@ -14,6 +14,15 @@ private theorem krausApply_eq {a b κ : Type*} [Fintype a] [DecidableEq a]
   simp only [LeeBaekParkKimNhaOutputCoherence.krausApply, krausApply.eq_1, MatrixMap.of_kraus,
     LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk]
 
+private theorem maxCoherence_krausApply_eq {a b κ : Type*} [Fintype a] [DecidableEq a]
+    [Fintype b] [Fintype κ] (K : κ → Matrix b a ℂ) (ρ : Matrix a a ℂ) :
+    LeeBaekParkKimNhaOutputCoherence.maxCoherence
+        (LeeBaekParkKimNhaOutputCoherence.krausApply K ρ) =
+      maxCoherence (krausApply K ρ) := by
+  change maxCoherence (LeeBaekParkKimNhaOutputCoherence.krausApply K ρ) =
+    maxCoherence (krausApply K ρ)
+  exact congrArg (fun σ : Matrix b b ℂ => maxCoherence σ) (krausApply_eq K ρ)
+
 private theorem outputMaxCoherence_eq {a b κ : Type*} [Fintype a] [DecidableEq a]
     [Fintype b] [Fintype κ] (K : κ → Matrix b a ℂ) :
     LeeBaekParkKimNhaOutputCoherence.outputMaxCoherence K = outputMaxCoherence K := by
@@ -32,15 +41,10 @@ private theorem outputMaxCoherence_eq {a b κ : Type*} [Fintype a] [DecidableEq 
       by
         change Matrix.trace ρ = 1
         exact htrace⟩
-    refine ⟨σ, ?_⟩
-    change x = maxCoherence (krausApply K ρ)
-    rw [← krausApply_eq]
-    exact hx
+    exact ⟨σ, hx.trans (maxCoherence_krausApply_eq K ρ)⟩
   · rintro ⟨ρ, hx⟩
-    refine ⟨ρ.1, (map_nonneg CStarMatrix.ofMatrixStarAlgEquiv.symm ρ.2.1).posSemidef,
-      ρ.2.2, ?_⟩
-    rw [krausApply_eq]
-    exact hx
+    exact ⟨ρ.1, (map_nonneg CStarMatrix.ofMatrixStarAlgEquiv.symm ρ.2.1).posSemidef,
+      ρ.2.2, hx.trans (maxCoherence_krausApply_eq K ρ.1).symm⟩
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
